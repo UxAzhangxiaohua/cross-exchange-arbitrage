@@ -1,0 +1,41 @@
+venues:
+  edgex:
+    enabled: true
+    symbol: "BTC"
+    contract_id: "REPLACE_WITH_EDGEX_CONTRACT_ID"
+    tick_size: "0.5"
+    ws_url: "wss://quote.edgex.exchange"
+    base_url: "https://pro.edgex.exchange"
+
+  lighter:
+    enabled: true
+    symbol: "BTC"
+    market_index: 1
+    stream_url: "wss://mainnet.zklighter.elliot.ai/stream"
+    base_url: "https://mainnet.zklighter.elliot.ai"
+    price_multiplier: 10
+    base_amount_multiplier: 1000
+
+analytics:
+  long_threshold: "10"
+  short_threshold: "10"
+  min_signal_interval_ms: 120
+
+execution:
+  order_size: "0.002"
+  maker_fill_timeout_sec: 5.0
+  hedge_slippage_bps: "20"
+  cancel_on_timeout: true
+
+risk:
+  max_abs_position: "0.1"
+  max_net_exposure: "0.02"
+
+observability:
+  latency_window_size: 5000
+  log_level: "INFO"
+  emit_interval_sec: 10.0
+
+ws_gateway:
+  host: "127.0.0.1"
+  port: 9876

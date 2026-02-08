@@ -1,0 +1,33 @@
+ws_server:
+  host: "127.0.0.1"
+  port: 8765
+
+runtime:
+  log_level: "INFO"
+  auto_execute: false
+
+strategy:
+  min_spread_bps: 8.0
+  max_quote_age_ms: 1500
+  default_fee_bps: 6.0
+  slippage_bps: 1.0
+  min_notional_usdt: 20.0
+
+execution:
+  mode: "paper"
+  order_size_usdt: 100.0
+
+exchanges:
+  binance:
+    enabled: true
+    fee_bps: 5.0
+    symbols:
+      - "BTCUSDT"
+      - "ETHUSDT"
+
+  okx:
+    enabled: true
+    fee_bps: 8.0
+    symbols:
+      - "BTC-USDT"
+      - "ETH-USDT"

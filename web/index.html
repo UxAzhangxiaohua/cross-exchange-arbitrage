@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cross-Exchange Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Cross-Exchange Spread & Funding Monitor</h1>
+          <p class="sub">Binance / OKX / edgeX / Lighter</p>
+        </div>
+        <div class="controls">
+          <label for="wsUrl">WS</label>
+          <input id="wsUrl" value="ws://127.0.0.1:9988" />
+          <button id="connectBtn">Connect</button>
+        </div>
+      </header>
+
+      <section class="status-row">
+        <div class="status-pill" id="connStatus">Disconnected</div>
+        <div class="status-pill" id="symbolStatus">Symbol: -</div>
+        <div class="status-pill" id="tsStatus">Updated: -</div>
+      </section>
+
+      <section>
+        <h2>Symbols</h2>
+        <div class="symbol-row" id="symbolRow"></div>
+      </section>
+
+      <section>
+        <h2>Exchange Cards</h2>
+        <div class="card-grid" id="exchangeGrid"></div>
+      </section>
+
+      <section>
+        <article class="panel">
+          <h2>Mid Price Chart (4 Exchanges)</h2>
+          <canvas id="priceChart" height="240"></canvas>
+          <div class="legend" id="chartLegend"></div>
+        </article>
+      </section>
+
+      <section class="tables-grid">
+        <article class="panel">
+          <h2>Max Spread (Net, bps)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Buy</th>
+                <th>Sell</th>
+                <th>Gross</th>
+                <th>Fee</th>
+                <th>Net</th>
+              </tr>
+            </thead>
+            <tbody id="maxSpreadBody"></tbody>
+          </table>
+        </article>
+
+        <article class="panel">
+          <h2>Max Funding Diff (Positive Only)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Long</th>
+                <th>Short</th>
+                <th>Bps</th>
+              </tr>
+            </thead>
+            <tbody id="maxFundingBody"></tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

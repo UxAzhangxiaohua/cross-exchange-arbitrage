@@ -1,0 +1,54 @@
+general:
+  symbols: ["BTC", "ETH", "SOL"]
+  default_symbol: "BTC"
+  snapshot_interval_ms: 500
+
+fees:
+  taker_bps:
+    okx: 5.0
+    binance: 4.5
+    edgex: 3.8
+    lighter: 0.0
+
+ws_gateway:
+  host: "127.0.0.1"
+  port: 9988
+
+http:
+  host: "127.0.0.1"
+  port: 8088
+  enabled: true
+
+exchanges:
+  binance:
+    bbo_symbols:
+      BTC: "BTCUSDT"
+      ETH: "ETHUSDT"
+      SOL: "SOLUSDT"
+    funding_symbols:
+      BTC: "BTCUSDT"
+      ETH: "ETHUSDT"
+      SOL: "SOLUSDT"
+
+  okx:
+    bbo_inst_ids:
+      BTC: "BTC-USDT-SWAP"
+      ETH: "ETH-USDT-SWAP"
+      SOL: "SOL-USDT-SWAP"
+    funding_inst_ids:
+      BTC: "BTC-USDT-SWAP"
+      ETH: "ETH-USDT-SWAP"
+      SOL: "SOL-USDT-SWAP"
+
+  edgex:
+    contract_ids:
+      BTC: ""
+      ETH: ""
+      SOL: ""
+
+  lighter:
+    base_url: "https://mainnet.zklighter.elliot.ai"
+    market_indices:
+      BTC: 1
+      ETH: 2
+      SOL: 3
